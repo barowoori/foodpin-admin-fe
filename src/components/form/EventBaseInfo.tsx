@@ -176,7 +176,7 @@ function EventBaseInfo({
               {photoPreviewUrls.map((photoUrl, index) => (
                 <div
                   key={`${photoUrl}-${index}`}
-                  className="border-border-control relative h-28 w-42 overflow-hidden rounded-md border bg-[#1f2329]"
+                  className="border-border-control relative h-28 w-42 overflow-hidden rounded-md border bg-bg-subtle"
                 >
                   <img
                     src={photoUrl}
@@ -186,7 +186,7 @@ function EventBaseInfo({
                   <button
                     type="button"
                     onClick={() => handleRemovePhoto(index)}
-                    className="absolute top-1 right-1 grid h-6 w-6 cursor-pointer place-items-center rounded-full bg-black/65 text-[16px] leading-none font-medium text-white hover:bg-black/80"
+                    className="absolute top-1 right-1 grid h-6 w-6 cursor-pointer place-items-center rounded-full bg-black/65 text-ui-base leading-none font-medium text-white hover:bg-black/80"
                     aria-label={`이미지 ${index + 1} 삭제`}
                   >
                     <span className="relative block h-3.5 w-3.5">
@@ -203,7 +203,7 @@ function EventBaseInfo({
             <Button
               onClick={() => photoInputRef.current?.click()}
               disabled={isPhotoUploading || isPhotoLimitReached}
-              className="h-11 rounded-sm border-[#cfcfcf] bg-[#efefef] text-[#666666] hover:bg-[#e2e2e2]"
+              className="h-11"
             >
               {isPhotoUploading
                 ? "업로드 중..."
@@ -238,20 +238,20 @@ function EventBaseInfo({
               className="min-h-11 resize-y pr-18 pb-7"
             />
             <span
-              className={`pointer-events-none absolute right-3 bottom-2 text-[12px] ${
-                showNameMaxError ? "text-[#ff5c5c]" : "text-fg-muted"
+              className={`pointer-events-none absolute right-3 bottom-2 text-ui-xs ${
+                showNameMaxError ? "text-danger" : "text-fg-muted"
               }`}
             >
               {nameValidation.length} / {EVENT_NAME_LIMIT.max}
             </span>
           </div>
           {showNameMaxError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMaxLengthMessage(EVENT_NAME_LIMIT.max)}
             </p>
           ) : null}
           {!showNameMaxError && showNameMinError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMinLengthMessage(EVENT_NAME_LIMIT.min)}
             </p>
           ) : null}

@@ -1,26 +1,25 @@
-import api from ".";
+import {
+  CATEGORY_NAMES,
+  delay,
+  events,
+  findEvent,
+  findRegion,
+  inDateRange,
+  matchesRegion,
+  nextId,
+  nowString,
+  paginate,
+  resolvePhotos,
+  toEventItem,
+  type MockEvent,
+} from "../mocks/db";
 import type {
   EventCreateRequestBody,
   EventDateRequestDto,
   EventDetailFormState,
-  EventItem,
   EventListResult,
   EventType,
 } from "../types";
-
-type EventPageData = {
-  totalElements?: number | null;
-  totalPages?: number | null;
-  number?: number | null;
-  size?: number | null;
-  content?: EventItem[] | null;
-};
-
-type EventListResponse = {
-  id: string;
-  createAt: string;
-  data?: EventPageData | EventItem[] | EventItem | null;
-};
 
 export type EventListParams = {
   search?: string;
@@ -127,186 +126,235 @@ export type EventDetailResponse = {
   } | null;
 };
 
-function serializeParams(params: EventListParams) {
-  const searchParams = new URLSearchParams();
-  const appendParam = (key: string, value: string | number) => {
-    searchParams.append(key, String(value));
-  };
+type EventDetailData = NonNullable<EventDetailResponse["data"]>;
 
-  Object.entries(params).forEach(([key, rawValue]) => {
-    if (rawValue === undefined || rawValue === null || rawValue === "") {
-      return;
-    }
+/* ------------------------------------------------------------------ */
+/* 변환                                                                 */
+/* ------------------------------------------------------------------ */
 
-    if (Array.isArray(rawValue)) {
-      rawValue
-        .filter((value) => value !== "")
-        .forEach((value) => appendParam(key, value));
-      return;
-    }
-
-    appendParam(key, rawValue);
-  });
-
-  return searchParams.toString();
+function toDateDtos(list: EventDateRequestDto[]): MockEvent["dates"] {
+  return list.map((entry) => ({
+    id: nextId("event-date"),
+    date: entry.date,
+    startTime: entry.startTime ?? null,
+    endTime: entry.endTime ?? null,
+  }));
 }
 
-function isEventItem(value: unknown): value is EventItem {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
+function toEventDetail(event: MockEvent): EventDetailData {
+  const region = findRegion(event.regionCode);
+  const item = toEventItem(event);
 
-  const item = value as EventItem;
-  return typeof item.id === "string" && typeof item.name === "string";
-}
-
-function createEmptyResult(
-  createAt: string,
-  page: number,
-  size: number,
-): EventListResult {
   return {
-    createAt,
-    content: [],
-    totalElements: 0,
-    totalPages: 0,
-    page,
-    size,
+    id: event.id,
+    isEventManager: false,
+    isLike: false,
+    photos: resolvePhotos(event.photoFileIds),
+    recruitInfo: item.recruitInfo,
+    name: event.name,
+    regions: [{ code: region.code, name: region.name }],
+    regionList: region.name,
+    dates: event.dates,
+    operatingTime: event.operatingTime,
+    entryFee: 0,
+    electricitySupportAvailability: event.electricitySupportAvailability,
+    generatorRequirement: event.generatorRequirement,
+    categories: event.categoryCodes.map((code) => ({
+      code,
+      name: CATEGORY_NAMES[code] ?? code,
+    })),
+    documents: [],
+    type: event.type,
+    truckTypes: event.truckTypes,
+    expectedParticipants: event.expectedParticipants,
+    saleType: event.saleType,
+    priceRange: event.priceRange ?? undefined,
+    cateringDetail: event.cateringDetail,
+    contact: event.contact,
+    description: event.description,
+    guidelines: event.guidelines,
+    recruitmentUrl: event.recruitmentUrl,
+    isFullAttendanceRequired: event.isFullAttendanceRequired,
+    isRecruitEndOnSelection: event.isRecruitEndOnSelection,
+    recruitEndDateTime: event.recruitEndDateTime,
   };
 }
+
+function requireEvent(eventId: string) {
+  const event = findEvent(eventId);
+  if (!event) {
+    throw new Error("존재하지 않는 행사입니다.");
+  }
+  return event;
+}
+
+function commandResponse(id: string): EventCommandResponse {
+  return { id: nextId("response"), createAt: nowString(), data: id };
+}
+
+/* ------------------------------------------------------------------ */
+/* API                                                                 */
+/* ------------------------------------------------------------------ */
 
 export const getEvents = async (
   params: EventListParams = {},
 ): Promise<EventListResult> => {
-  const res = await api.get<EventListResponse>("/events/v1/backoffice", {
-    params,
-    paramsSerializer: {
-      serialize: () => serializeParams(params),
-    },
+  const keyword = params.search?.trim().toLowerCase() ?? "";
+
+  const filtered = events
+    .filter((event) => {
+      const item = toEventItem(event);
+
+      if (keyword && !event.name.toLowerCase().includes(keyword)) return false;
+      if (
+        params.region?.length &&
+        !params.region.some((code) => matchesRegion([event.regionCode], code))
+      ) {
+        return false;
+      }
+      // 행사 기간이 조회 기간과 겹치면 포함
+      if (params.startDate && item.endDate < params.startDate) return false;
+      if (params.endDate && item.startDate > params.endDate) return false;
+      if (
+        !inDateRange(
+          event.recruitEndDateTime,
+          params.recruitEndDateFrom,
+          params.recruitEndDateTo,
+        )
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+
+  const { content, totalElements, totalPages, page, size } = paginate(
+    filtered,
+    params.page ?? 0,
+    params.size ?? 10,
+  );
+
+  return delay({
+    createAt: nowString(),
+    content: content.map(toEventItem),
+    totalElements,
+    totalPages,
+    page,
+    size,
   });
-  const payload = res.data;
-  const createAt = payload.createAt ?? "";
-  const data = payload.data;
-  const defaultPage = params.page ?? 0;
-  const defaultSize = params.size ?? 0;
-
-  if (!data) {
-    return createEmptyResult(createAt, defaultPage, defaultSize);
-  }
-
-  if (Array.isArray(data)) {
-    return {
-      createAt,
-      content: data,
-      totalElements: data.length,
-      totalPages: data.length > 0 ? 1 : 0,
-      page: defaultPage,
-      size: defaultSize || data.length,
-    };
-  }
-
-  if (typeof data === "object" && "content" in data) {
-    return {
-      createAt,
-      content: Array.isArray(data.content) ? data.content : [],
-      totalElements: data.totalElements ?? 0,
-      totalPages: data.totalPages ?? 0,
-      page: data.number ?? defaultPage,
-      size: data.size ?? defaultSize,
-    };
-  }
-
-  if (isEventItem(data)) {
-    return {
-      createAt,
-      content: [data],
-      totalElements: 1,
-      totalPages: 1,
-      page: defaultPage,
-      size: defaultSize || 1,
-    };
-  }
-
-  return createEmptyResult(createAt, defaultPage, defaultSize);
 };
 
 export const updateEventHidden = async ({
   eventId,
   isHidden,
 }: UpdateEventHiddenPayload) => {
-  const res = await api.patch(`/events/v1/backoffice/${eventId}/hidden`, {
-    isHidden,
-  });
-
-  return res;
+  requireEvent(eventId).isHidden = isHidden;
+  return delay({ status: 200 }, 200);
 };
 
 export const createEvent = async (payload: EventCreateRequestBody) => {
-  const res = await api.post("/events/v1/backoffice", payload);
-  return res.data;
+  const { eventInfoDto, eventRecruitDto, eventTargetDto, eventDetailDto } = payload;
+
+  const event: MockEvent = {
+    id: nextId("event"),
+    name: eventInfoDto.name,
+    type: eventInfoDto.type,
+    expectedParticipants: eventInfoDto.expectedParticipants,
+    photoFileIds: eventInfoDto.fileIdList,
+    regionCode: eventInfoDto.regionCode,
+    dates: toDateDtos(eventInfoDto.eventDateDtoList),
+    operatingTime: eventInfoDto.operatingTime ?? null,
+    recruitmentUrl: eventInfoDto.recruitmentUrl,
+    recruitEndDateTime: eventRecruitDto.recruitEndDateTime,
+    recruitCount: eventRecruitDto.recruitCount,
+    applicantCount: 0,
+    selectedCount: 0,
+    isFullAttendanceRequired: eventRecruitDto.isFullAttendanceRequired,
+    isRecruitEndOnSelection: eventRecruitDto.isRecruitEndOnSelection,
+    truckTypes: eventTargetDto.truckTypes,
+    categoryCodes: eventTargetDto.eventCategoryCodeList,
+    saleType: eventTargetDto.saleType,
+    priceRange: eventTargetDto.priceRange ?? null,
+    cateringDetail: eventTargetDto.cateringDetail ?? "",
+    description: eventDetailDto.description,
+    guidelines: eventDetailDto.guidelines,
+    contact: eventDetailDto.contact,
+    electricitySupportAvailability: eventDetailDto.electricitySupportAvailability,
+    generatorRequirement: eventDetailDto.generatorRequirement,
+    views: 0,
+    recruitmentUrlClickCount: 0,
+    isHidden: false,
+    createdAt: nowString(),
+  };
+
+  events.unshift(event);
+  return delay(commandResponse(event.id));
 };
 
 export const getEventDetail = async (eventId: string) => {
-  const res = await api.get<EventDetailResponse>(`/events/v1/${eventId}/detail`);
-  return res.data?.data ?? null;
+  const event = findEvent(eventId);
+  return delay(event ? toEventDetail(event) : null);
 };
 
 export const deleteEvent = async (eventId: string) => {
-  const res = await api.delete(`/events/v1/${eventId}`);
-  return res.data;
+  const index = events.findIndex((event) => event.id === eventId);
+  if (index < 0) {
+    throw new Error("존재하지 않는 행사입니다.");
+  }
+  events.splice(index, 1);
+  return delay(commandResponse(eventId));
 };
 
 export const updateEventInfo = async (
   eventId: string,
   payload: UpdateEventInfoPayload,
 ) => {
-  const res = await api.put<EventCommandResponse>(
-    `/events/v1/${eventId}/info`,
-    payload,
-  );
-  return res.data;
+  Object.assign(requireEvent(eventId), {
+    name: payload.name,
+    type: payload.type,
+    expectedParticipants: payload.expectedParticipants,
+    photoFileIds: payload.fileIdList,
+    regionCode: payload.regionCode,
+    dates: toDateDtos(payload.eventDateDtoList),
+    operatingTime: payload.operatingTime,
+  } satisfies Partial<MockEvent>);
+  return delay(commandResponse(eventId));
 };
 
 export const updateEventDetail = async (
   eventId: string,
   payload: UpdateEventDetailPayload,
 ) => {
-  const res = await api.put<EventCommandResponse>(
-    `/events/v1/${eventId}/detail`,
-    payload,
-  );
-  return res.data;
+  Object.assign(requireEvent(eventId), payload);
+  return delay(commandResponse(eventId));
 };
 
 export const updateEventRecruit = async (
   eventId: string,
   payload: UpdateEventRecruitPayload,
 ) => {
-  const res = await api.put<EventCommandResponse>(
-    `/events/v1/${eventId}/recruit`,
-    payload,
-  );
-  return res.data;
+  Object.assign(requireEvent(eventId), payload);
+  return delay(commandResponse(eventId));
 };
 
 export const updateEventTarget = async (
   eventId: string,
   payload: UpdateEventTargetPayload,
 ) => {
-  const res = await api.put<EventCommandResponse>(
-    `/events/v1/${eventId}/target`,
-    payload,
-  );
-  return res.data;
+  Object.assign(requireEvent(eventId), {
+    truckTypes: payload.truckTypes,
+    categoryCodes: payload.eventCategoryCodeList,
+    saleType: payload.saleType,
+    priceRange: payload.priceRange ?? null,
+    cateringDetail: payload.cateringDetail ?? "",
+  } satisfies Partial<MockEvent>);
+  return delay(commandResponse(eventId));
 };
 
 export const updateEventRecruitmentUrl = async (
   eventId: string,
   payload: UpdateEventRecruitmentUrlPayload,
 ) => {
-  const res = await api.patch<EventCommandResponse>(
-    `/events/v1/backoffice/${eventId}/recruitment-url`,
-    payload,
-  );
-  return res.data;
+  requireEvent(eventId).recruitmentUrl = payload.recruitmentUrl;
+  return delay(commandResponse(eventId));
 };

@@ -59,7 +59,7 @@ function BaseInfoOperatingTimeField({
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-col items-start gap-4">
-        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
           <input
             type="radio"
             name="operating-time-mode"
@@ -99,7 +99,7 @@ function BaseInfoOperatingTimeField({
                   }}
                   className="w-34"
                 />
-                <span className="text-fg-subtle text-[15px]">~</span>
+                <span className="text-fg-subtle text-ui-sm">~</span>
                 <FormInput
                   type="time"
                   value={sharedTime.endTime}
@@ -120,7 +120,7 @@ function BaseInfoOperatingTimeField({
           )
         ) : null}
 
-        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
           <input
             type="radio"
             name="operating-time-mode"

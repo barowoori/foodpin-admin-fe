@@ -22,9 +22,11 @@ function TableCountControl({
 
   return (
     <div
-      className={`font-pretendard text-fg-primary flex items-center gap-2 text-[16px] ${className}`.trim()}
+      className={`font-pretendard text-fg-subtle text-ui-sm flex items-center gap-2 ${className}`.trim()}
     >
-      <span>총 {totalCount}건</span>
+      <span>
+        총 <b className="text-fg-primary font-semibold">{totalCount}</b>건
+      </span>
       <FormSelect
         value={String(pageSize)}
         onChange={(next) => onPageSizeChange(Number(next))}

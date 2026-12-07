@@ -1,19 +1,7 @@
-import api from ".";
+import { delay, registerFile } from "../mocks/db";
 
+/** 목 모드: 업로드한 파일을 브라우저 메모리(blob URL)에 보관하고 fileId 를 돌려줍니다. */
 export const saveFile = async (file: File): Promise<string> => {
-  const formData = new FormData();
-  formData.append("file", file);
-
-  const res = await api.post("/files", formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-  });
-
-  const fileId = res.data?.data?.fileId;
-  if (!fileId) {
-    throw new Error("파일 업로드 응답에 fileId가 없습니다.");
-  }
-
-  return fileId;
+  const fileId = registerFile(URL.createObjectURL(file));
+  return delay(fileId, 300);
 };

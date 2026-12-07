@@ -32,7 +32,7 @@ function EventSearchField({
       </InputWrapper>
 
       <div className="flex w-full flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-3">
-        <span className="font-pretendard tracking-brand text-fg-secondary text-[16px] font-medium">
+        <span className="font-pretendard tracking-brand text-fg-secondary text-ui-sm font-semibold">
           행사지역
         </span>
 

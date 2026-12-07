@@ -137,7 +137,11 @@ function EventManagementPage() {
           actions={
             <>
               <Button onClick={handleReset}>검색 초기화</Button>
-              <Button disabled={isFetching} onClick={handleSearch}>
+              <Button
+                variant="primary"
+                disabled={isFetching}
+                onClick={handleSearch}
+              >
                 조회
               </Button>
             </>

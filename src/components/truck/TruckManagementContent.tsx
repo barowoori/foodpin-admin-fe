@@ -40,6 +40,7 @@ function TruckManagementContent({
 }: TruckManagementContentProps) {
   return (
     <>
+      <div className="border-border-control bg-bg-control shadow-card rounded-xl border p-5 sm:p-6">
       <TruckSearchField
         value={filters}
         regionDoOptions={regionDoOptions}
@@ -49,6 +50,7 @@ function TruckManagementContent({
         bodyTypeOptions={bodyTypeOptions}
         onChange={onFilterPatch}
       />
+      </div>
 
       <TruckTable
         items={items}

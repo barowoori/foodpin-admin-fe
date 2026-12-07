@@ -16,7 +16,7 @@ interface ModalMainProps extends ModalProps {
 function ModalHeader({ children, className = "" }: ModalProps) {
   return (
     <div
-      className={`flex items-center justify-between pt-5 pb-3 text-[16px] font-semibold text-[#222] ${className}`}
+      className={`flex items-center justify-between pt-5 pb-3 text-ui-title font-bold text-fg-primary ${className}`}
     >
       <div>{children}</div>
     </div>
@@ -26,7 +26,7 @@ function ModalHeader({ children, className = "" }: ModalProps) {
 function ModalDescription({ children, className = "" }: ModalProps) {
   return (
     <div
-      className={`mt-3 px-6 text-[14px] leading-6 whitespace-pre-line text-[#555] ${className}`}
+      className={`mt-3 px-6 text-ui-sm leading-6 whitespace-pre-line text-fg-subtle ${className}`}
     >
       {children}
     </div>
@@ -43,8 +43,12 @@ function ModalButtonLayout({ children, className = "" }: ModalProps) {
   );
 }
 
-function ModalCancled({ children, onClick }: ModalProps) {
-  return <Button onClick={onClick}>{children}</Button>;
+function ModalCancel({ children, onClick, className = "" }: ModalProps) {
+  return (
+    <Button onClick={onClick} className={className}>
+      {children}
+    </Button>
+  );
 }
 
 function ModalMain({
@@ -74,13 +78,13 @@ function ModalMain({
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-50 bg-black/60">
+    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]">
       <div
         className="flex max-h-125 min-h-full items-center justify-center p-4"
         onClick={closeOnBackdrop ? onClick : undefined}
       >
         <div
-          className={`border-border-control bg-bg-control text-fg-primary flex w-full max-w-130 flex-col items-center overflow-hidden rounded-md border px-6 py-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)] [&>img]:mx-auto [&>img]:block [&>img]:h-auto [&>img]:max-w-full ${className}`}
+          className={`border-border-control bg-bg-control text-fg-primary flex w-full max-w-130 flex-col items-center overflow-hidden rounded-2xl border px-6 py-7 shadow-pop [&>img]:mx-auto [&>img]:block [&>img]:h-auto [&>img]:max-w-full ${className}`}
           onClick={(event) => event.stopPropagation()}
         >
           {children}
@@ -95,7 +99,9 @@ const Modal = Object.assign(ModalMain, {
   Header: ModalHeader,
   Description: ModalDescription,
   ButtonLayout: ModalButtonLayout,
-  Cancled: ModalCancled,
+  Cancel: ModalCancel,
+  /** @deprecated 오타 호환용 — Modal.Cancel 을 사용하세요 */
+  Cancled: ModalCancel,
 });
 
 export default Modal;

@@ -44,7 +44,7 @@ function EventManagementContent({
 }: EventManagementContentProps) {
   return (
     <>
-      <div className="">
+      <div className="border-border-control bg-bg-control shadow-card rounded-xl border p-5 sm:p-6">
         <EventSearchField
           value={filters}
           regionDoOptions={regionDoOptions}

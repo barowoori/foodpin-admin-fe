@@ -133,28 +133,28 @@ function BaseInfoEventDateField({
     const monthTitle = `${viewMonth.getFullYear()}년 ${viewMonth.getMonth() + 1}월`;
 
     return (
-      <div className="border-border-control bg-bg-app absolute top-13 left-0 z-30 w-70 rounded-lg border p-3 shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
+      <div className="border-border-control bg-bg-control absolute top-13 left-0 z-30 w-70 rounded-lg border p-3 shadow-pop">
         <div className="mb-3 flex items-center justify-between">
           <button
             type="button"
             onClick={onPrevMonth}
-            className="text-fg-secondary hover:bg-bg-control h-7 w-7 rounded-md text-sm"
+            className="text-fg-secondary hover:bg-bg-subtle h-7 w-7 rounded-md text-sm"
           >
             {"<"}
           </button>
-          <span className="text-fg-primary text-[14px] font-semibold">
+          <span className="text-fg-primary text-ui-sm font-semibold">
             {monthTitle}
           </span>
           <button
             type="button"
             onClick={onNextMonth}
-            className="text-fg-secondary hover:bg-bg-control h-7 w-7 rounded-md text-sm"
+            className="text-fg-secondary hover:bg-bg-subtle h-7 w-7 rounded-md text-sm"
           >
             {">"}
           </button>
         </div>
 
-        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[12px] text-[#9a9a9a]">
+        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-ui-xs text-fg-muted">
           {WEEKDAY_LABELS.map((day) => (
             <span key={day}>{day}</span>
           ))}
@@ -216,13 +216,13 @@ function BaseInfoEventDateField({
                   onPeriodEndDateChange(date);
                   onClose();
                 }}
-                className={`h-8 w-8 rounded-md text-[13px] transition ${
+                className={`h-8 w-8 rounded-md text-ui-sm transition ${
                   isActive
-                    ? "bg-focus-ring text-fg-primary"
+                    ? "bg-brand text-fg-on-brand font-semibold"
                     : isInRange
-                      ? "bg-focus-ring/25 text-fg-primary"
-                      : "text-fg-subtle hover:bg-bg-control"
-                } ${isToday && !isActive ? "border-border-control border" : ""}`.trim()}
+                      ? "bg-brand-soft text-brand-strong"
+                      : "text-fg-subtle hover:bg-bg-subtle"
+                } ${isToday && !isActive ? "border-brand border" : ""}`.trim()}
               >
                 {dayNumber}
               </button>
@@ -241,14 +241,14 @@ function BaseInfoEventDateField({
                 onPeriodEndDateChange("");
               }
             }}
-            className="text-fg-subtle hover:text-fg-secondary text-[12px]"
+            className="text-fg-subtle hover:text-fg-secondary text-ui-xs"
           >
             초기화
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="text-fg-subtle hover:text-fg-secondary text-[12px]"
+            className="text-fg-subtle hover:text-fg-secondary text-ui-xs"
           >
             닫기
           </button>
@@ -260,7 +260,7 @@ function BaseInfoEventDateField({
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-center gap-3">
-        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[16px] font-medium">
+        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-base font-medium">
           <input
             type="radio"
             name="event-date-mode"
@@ -304,7 +304,7 @@ function BaseInfoEventDateField({
       </div>
 
       <div className="flex items-center gap-3">
-        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[16px] font-medium">
+        <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-base font-medium">
           <input
             type="radio"
             name="event-date-mode"

@@ -91,7 +91,8 @@ function TruckOwnerSection({ value, onChange }: TruckOwnerSectionProps) {
                   {value.ownerMemberId}
                 </span>
                 <Button
-                  className="h-8 min-w-20 text-xs"
+                  size="sm"
+                  variant="ghost"
                   onClick={handleClearOwner}
                 >
                   선택 해제
@@ -118,7 +119,7 @@ function TruckOwnerSection({ value, onChange }: TruckOwnerSectionProps) {
             </div>
 
             {shouldShowDropdown ? (
-              <div className="border-border-control/70 bg-bg-control absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-lg border shadow-[0_16px_32px_rgba(0,0,0,0.38)]">
+              <div className="border-border-control/70 bg-bg-control absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-lg border shadow-pop">
                 {!canSearch ? (
                   <div className="text-fg-muted px-4 py-4 text-sm">
                     2자 이상 입력하면 회원을 조회합니다.
@@ -189,11 +190,8 @@ function TruckOwnerSection({ value, onChange }: TruckOwnerSectionProps) {
 
                               <Button
                                 onClick={() => handleSelectOwner(member)}
-                                className={
-                                  isSelected
-                                    ? "border-[#6f8198] bg-[#5f738a] text-white hover:bg-[#6b819b]"
-                                    : ""
-                                }
+                                variant={isSelected ? "primary" : "secondary"}
+                                size="sm"
                               >
                                 {isSelected ? "선택됨" : "선택"}
                               </Button>

@@ -9,9 +9,9 @@ type PageTitleBarProps = {
 function PageTitleBar({ title, actions, className = "" }: PageTitleBarProps) {
   return (
     <div
-      className={`mb-8 flex flex-col items-start gap-3 lg:flex-row lg:items-start lg:justify-between ${className}`.trim()}
+      className={`mb-6 flex flex-col items-start gap-3 lg:flex-row lg:items-start lg:justify-between ${className}`.trim()}
     >
-      <h1 className="font-pretendard tracking-brand text-fg-primary text-[20px] font-semibold">
+      <h1 className="font-pretendard tracking-brand text-fg-primary text-ui-heading font-bold">
         {title}
       </h1>
       {actions ? (

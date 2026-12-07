@@ -16,7 +16,7 @@ type TruckPaymentSectionProps = {
 };
 
 const TOGGLE_BUTTON_BASE_CLASS =
-  "border-border-control bg-bg-app text-fg-subtle hover:bg-bg-control hover:text-fg-secondary peer-checked:border-[#73879d] peer-checked:bg-[#50647a] peer-checked:text-[#f3f6fa] inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-[15px] font-semibold transition-colors";
+  "border-border-strong bg-bg-control text-fg-subtle hover:bg-bg-subtle hover:text-fg-secondary peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand-strong peer-checked:font-semibold inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-ui-sm font-semibold transition-colors";
 
 function TruckPaymentSection({
   value,

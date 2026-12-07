@@ -63,10 +63,10 @@ function Pagination({
           <button
             type="button"
             key={pageNumber}
-            className={`h-9 min-w-9 cursor-pointer rounded-lg border px-2 text-[16px] leading-none font-semibold transition-colors disabled:cursor-not-allowed ${
+            className={`h-9 min-w-9 cursor-pointer rounded-lg border px-2 text-ui-sm leading-none font-semibold transition-colors disabled:cursor-not-allowed ${
               isActive
-                ? "border-border-control bg-bg-control text-fg-primary"
-                : "text-fg-muted hover:border-border-control/60 hover:bg-bg-control/70 hover:text-fg-primary border-transparent"
+                ? "border-brand bg-brand text-fg-on-brand"
+                : "text-fg-subtle hover:bg-bg-control hover:text-fg-primary hover:border-border-control border-transparent"
             }`}
             disabled={disabled}
             onClick={() => onPageChange(pageNumber - 1)}
