@@ -1,5 +1,10 @@
 import { useNavigate } from "react-router";
-import { Button, Pagination, TableCountControl } from "../../components";
+import {
+  Button,
+  Pagination,
+  StatusBadge,
+  TableCountControl,
+} from "../../components";
 import type { TruckTableRow } from "../../types";
 
 type TruckTableProps = {
@@ -46,28 +51,30 @@ function TruckTable({
   const navigate = useNavigate();
 
   return (
-    <section className="mt-14">
+    <section className="mt-8">
       <div className="mb-3 flex items-center justify-between gap-3">
         <TableCountControl
           totalCount={totalCount}
           pageSize={pageSize}
           onPageSizeChange={onPageSizeChange}
         />
-        <Button onClick={() => navigate("/trucks/form")}>등록</Button>
+        <Button variant="primary" onClick={() => navigate("/trucks/form")}>
+          + 푸드트럭 등록
+        </Button>
       </div>
 
-      <div className="overflow-hidden">
+      <div className="border-border-control bg-bg-control shadow-card overflow-hidden rounded-xl border">
         <table className="w-full table-fixed border-collapse">
           <colgroup>
             <col className="w-[5%]" />
-            <col className="w-[16%]" />
-            <col className="w-[30%]" />
+            <col className="w-[22%]" />
+            <col className="w-[24%]" />
             <col className="w-[11%]" />
             <col className="w-[18%]" />
             <col className="w-[20%]" />
           </colgroup>
-          <thead className="border-border-control bg-bg-control border-y">
-            <tr className="text-fg-primary text-center text-[13px]">
+          <thead className="border-border-control bg-bg-subtle border-b">
+            <tr className="text-fg-subtle text-ui-xs text-center">
               <th className="px-2 py-3 font-semibold whitespace-nowrap">
                 번호
               </th>
@@ -106,16 +113,25 @@ function TruckTable({
               items.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-border-control text-fg-primary hover:bg-bg-control/40 border-b text-center text-[13px]"
+                  className="border-border-control text-fg-primary hover:bg-bg-app text-ui-sm border-b text-center transition-colors last:border-b-0"
                 >
                   <td className="px-2 py-4 align-middle whitespace-nowrap">
                     {row.no}
                   </td>
                   <td
-                    className="cursor-pointer px-3 py-4 text-center align-middle font-medium break-keep underline"
+                    className="hover:text-brand-strong cursor-pointer px-3 py-4 text-center align-middle font-semibold break-keep hover:underline"
                     onClick={() => navigate(`/trucks/form/${row.id}`)}
                   >
-                    {row.name}
+                    <span className="flex items-center justify-center gap-2.5">
+                      {row.photo ? (
+                        <img
+                          src={row.photo}
+                          alt=""
+                          className="border-border-control h-10 w-13 shrink-0 rounded-md border object-cover"
+                        />
+                      ) : null}
+                      <span className="text-left">{row.name}</span>
+                    </span>
                   </td>
                   <td className="px-3 py-4 align-middle break-keep">
                     {row.regionList}
@@ -127,7 +143,13 @@ function TruckTable({
                     {formatMenuNames(row.menuNames)}
                   </td>
                   <td className="px-3 py-4 align-middle whitespace-nowrap">
-                    {getApprovalLabel(row.businessRegistrationApproved)}
+                    <StatusBadge
+                      tone={
+                        row.businessRegistrationApproved ? "success" : "neutral"
+                      }
+                    >
+                      {getApprovalLabel(row.businessRegistrationApproved)}
+                    </StatusBadge>
                   </td>
                 </tr>
               ))

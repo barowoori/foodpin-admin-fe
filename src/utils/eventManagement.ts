@@ -312,6 +312,7 @@ export function mapEventTableRows(
       no: resolvedPage * resolvedSize + index + 1,
       id: item.id,
       name: item.name ?? "-",
+      photo: item.photo ?? null,
       regionDo,
       regionSi,
       eventStart,

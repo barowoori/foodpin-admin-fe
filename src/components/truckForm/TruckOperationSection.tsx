@@ -24,7 +24,7 @@ function BooleanRadioGroup({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-5">
-      <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+      <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
         <input
           type="radio"
           name={name}
@@ -34,7 +34,7 @@ function BooleanRadioGroup({
         />
         {trueLabel}
       </label>
-      <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+      <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
         <input
           type="radio"
           name={name}
@@ -108,7 +108,7 @@ function TruckOperationSection({
             />
             <Button
               onClick={handleAddRegion}
-              className="h-11 rounded-sm border-[#cfcfcf] bg-[#efefef] text-[#666666] hover:bg-[#e2e2e2]"
+              className="h-11"
             >
               지역 추가
             </Button>
@@ -126,7 +126,7 @@ function TruckOperationSection({
                     ),
                   })
                 }
-                className="border-border-control bg-bg-app text-fg-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
+                className="border-border-strong bg-bg-control text-fg-secondary inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm"
               >
                 <span>{region.name}</span>
                 <span className="text-fg-muted">×</span>

@@ -1,33 +1,81 @@
 @import "tailwindcss";
 
 @theme {
-  --font-pretendard: "Pretendard", "Noto Sans KR", sans-serif;
+  --font-pretendard: "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif;
   --tracking-brand: -0.02em;
   --leading-brand: 150%;
 
-  --color-bg-app: #363636;
-  --color-bg-control: #2b2b2b;
-  --color-border-control: #5a5a5a;
-  --color-fg-primary: #fafafa;
-  --color-fg-secondary: #f1f1f1;
-  --color-fg-muted: #a0a0a0;
-  --color-fg-subtle: #d5d5d5;
-  --color-icon-primary: #9aa5b5;
-  --color-icon-hover: #c0c9d5;
-  --color-focus-ring: #6f8198;
+  /* Surfaces — dark theme with Foodpin lime accent */
+  --color-bg-app: #16171a; /* page background */
+  --color-bg-control: #1f2024; /* cards, inputs, table rows */
+  --color-bg-subtle: #272930; /* table header, label column, secondary buttons */
+  --color-bg-hover: #30333a; /* hover on neutral surfaces */
+  --color-bg-cream: #262a1a; /* banner / highlight surfaces */
+  --color-bg-inverse: #111214; /* splash-style screens (login) */
+
+  /* Borders */
+  --color-border-control: #2f3238;
+  --color-border-strong: #41454d;
+
+  /* Text */
+  --color-fg-primary: #f1f2f4;
+  --color-fg-secondary: #d4d6db;
+  --color-fg-subtle: #a2a6ae;
+  --color-fg-muted: #737780;
+  --color-fg-on-brand: #15180a; /* dark text on lime for contrast */
+
+  /* Icons & focus */
+  --color-icon-primary: #737780;
+  --color-icon-hover: #a2a6ae;
+  --color-focus-ring: #a8c82a;
+
+  /* Brand */
+  --color-brand: #a8c82a;
+  --color-brand-hover: #b7d63f;
+  --color-brand-active: #94b11f;
+  --color-brand-soft: #2a3214;
+  --color-brand-strong: #c6e05a; /* brand-colored text on dark backgrounds */
   --color-brand-kakao: #fee500;
 
+  /* Status */
+  --color-success: #c6e05a;
+  --color-success-soft: #2a3214;
+  --color-warning: #f5b84a;
+  --color-warning-soft: #3a2d12;
+  --color-danger: #ff6b62;
+  --color-danger-soft: #3b1e1d;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+  --text-ui-xs: 0.75rem;
+  --text-ui-xs--line-height: 1rem;
   --text-ui-sm: 0.875rem;
   --text-ui-sm--line-height: 1.25rem;
   --text-ui-base: 1rem;
   --text-ui-base--line-height: 1.5rem;
   --text-ui-title: 1.25rem;
   --text-ui-title--line-height: 1.75rem;
+  --text-ui-heading: 1.375rem;
+  --text-ui-heading--line-height: 1.875rem;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-bg-app);
+    color: var(--color-fg-primary);
+    font-family: var(--font-pretendard);
+    letter-spacing: var(--tracking-brand);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark; /* 기본 입력 요소(날짜, 셀렉트 등)도 다크로 */
+  }
 }
 
 .member-search-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #7d8794 #2b2b2b;
+  scrollbar-color: #41454d transparent;
 }
 
 .member-search-scrollbar::-webkit-scrollbar {
@@ -35,16 +83,15 @@
 }
 
 .member-search-scrollbar::-webkit-scrollbar-track {
-  background: #2b2b2b;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
 }
 
 .member-search-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8d98a6 0%, #667180 100%);
-  border: 2px solid #2b2b2b;
+  background: #41454d;
+  border: 2px solid #1f2024;
   border-radius: 999px;
 }
 
 .member-search-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #9aa7b7 0%, #727f90 100%);
+  background: #5a5e67;
 }

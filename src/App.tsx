@@ -26,8 +26,19 @@ const UnauthorizedAccessPage = lazy(
 );
 const EventFormPage = lazy(() => import("./pages/EventFormPage"));
 
+function PageFallback() {
+  return (
+    <div className="bg-bg-app flex min-h-dvh items-center justify-center">
+      <span
+        aria-label="페이지를 불러오는 중"
+        className="border-brand-soft border-t-brand h-8 w-8 animate-spin rounded-full border-[3px]"
+      />
+    </div>
+  );
+}
+
 const withSuspense = (element: ReactElement) => (
-  <Suspense fallback={null}>{element}</Suspense>
+  <Suspense fallback={<PageFallback />}>{element}</Suspense>
 );
 function App() {
   return (

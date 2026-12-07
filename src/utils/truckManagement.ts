@@ -80,6 +80,7 @@ export function mapTruckTableRows(
     no: resolvedPage * resolvedSize + index + 1,
     id: item.id,
     name: item.name ?? "-",
+    photo: item.photo ?? null,
     regionList: item.regionList?.trim() || "-",
     avgMenuPrice: item.avgMenuPrice,
     menuNames: item.menuNames ?? [],

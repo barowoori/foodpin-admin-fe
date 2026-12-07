@@ -8,73 +8,73 @@
 }
 
 .event-recruit-datepicker-popper .react-datepicker {
-  border: 1px solid #4a4f57;
+  border: 1px solid var(--color-border-control);
   border-radius: 12px;
-  background-color: #2a2e34;
-  color: #e5e7eb;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+  background-color: var(--color-bg-control);
+  color: var(--color-fg-primary);
+  box-shadow: var(--shadow-pop);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__month-container,
 .event-recruit-datepicker-popper .react-datepicker__time-container {
-  background-color: #2a2e34;
+  background-color: var(--color-bg-control);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__header {
-  border-bottom: 1px solid #4a4f57;
-  background-color: #333840;
+  border-bottom: 1px solid var(--color-border-control);
+  background-color: var(--color-bg-subtle);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__current-month,
 .event-recruit-datepicker-popper .react-datepicker-time__header {
-  color: #f1f5f9;
+  color: var(--color-fg-primary);
   font-weight: 600;
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day-name {
-  color: #9da6b6;
+  color: var(--color-fg-muted);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day {
   border-radius: 8px;
-  color: #e5e7eb;
+  color: var(--color-fg-primary);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day:hover {
-  background-color: #3b4250;
+  background-color: var(--color-brand-soft);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day--disabled,
 .event-recruit-datepicker-popper .react-datepicker__day--disabled:hover {
-  color: #707988;
+  color: var(--color-fg-muted);
   background-color: transparent;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day--outside-month {
-  color: #707988;
+  color: var(--color-fg-muted);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day--today {
-  border: 1px solid #73879d;
+  border: 1px solid var(--color-brand);
   background-color: transparent;
   font-weight: 600;
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day--selected,
 .event-recruit-datepicker-popper .react-datepicker__day--keyboard-selected {
-  background-color: #5f738a;
-  color: #f8fbff;
+  background-color: var(--color-brand);
+  color: var(--color-fg-on-brand);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__day--selected:hover,
 .event-recruit-datepicker-popper .react-datepicker__day--keyboard-selected:hover {
-  background-color: #6b819b;
+  background-color: var(--color-brand-hover);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__navigation-icon::before {
-  border-color: #aeb6c4;
+  border-color: var(--color-fg-subtle);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__triangle {
@@ -82,29 +82,29 @@
 }
 
 .event-recruit-datepicker-popper .react-datepicker__time-container {
-  border-left: 1px solid #4a4f57;
+  border-left: 1px solid var(--color-border-control);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__time-box,
 .event-recruit-datepicker-popper .react-datepicker__time-list {
-  background-color: #2f343b;
+  background-color: var(--color-bg-control);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__time-list-item {
-  color: #e5e7eb;
+  color: var(--color-fg-primary);
 }
 
 .event-recruit-datepicker-popper .react-datepicker__time-list-item:hover {
-  background-color: #3b4250 !important;
+  background-color: var(--color-brand-soft) !important;
 }
 
 .event-recruit-datepicker-popper
   .react-datepicker__time-list-item--selected {
-  background-color: #5f738a !important;
-  color: #f8fbff !important;
+  background-color: var(--color-brand) !important;
+  color: var(--color-fg-on-brand) !important;
 }
 
 .event-recruit-datepicker-popper
   .react-datepicker__time-list-item--disabled {
-  color: #707988;
+  color: var(--color-fg-muted);
 }

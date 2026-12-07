@@ -27,6 +27,12 @@ const INITIAL_APPROVAL_FILTERS: ApprovalFilterState = {
   size: 10,
 };
 
+const APPROVAL_STATUS_LABELS: Record<ApprovalTableRow["status"], string> = {
+  PENDING: "승인대기",
+  APPROVED: "승인",
+  REJECTED: "반려",
+};
+
 function ApprovalDashboardPage() {
   const [filters, setFilters] = useState<ApprovalFilterState>(
     INITIAL_APPROVAL_FILTERS,
@@ -56,23 +62,28 @@ function ApprovalDashboardPage() {
 
   const items = useMemo<ApprovalTableRow[]>(
     () =>
-      (data?.content ?? []).map((item, index) => ({
-        no: appliedFilters.page * appliedFilters.size + index + 1,
-        truckId: item.truckId,
-        documentType: item.documentType,
-        documentId: item.documentId,
-        nickname: item.nickname ?? "-",
-        phone: item.phoneNumber ?? item.phone ?? "-",
-        businessRegistrationNumber: item.businessRegistrationNumber,
-        representativeName: item.representativeName,
-        businessName: item.businessName,
-        openingDate: item.openingDate,
-        imageUrls: item.imageUrls ?? [],
-        status: item.status,
-        rejectionReason: item.rejectionReason ?? null,
-        requestedAt: item.requestedAt,
-        processedAt: item.processedAt ?? "",
-      })),
+      (data?.content ?? []).map((item, index) => {
+        const rowNumber = appliedFilters.page * appliedFilters.size + index + 1;
+
+        return {
+          no: rowNumber,
+          truckId: item.truckId,
+          documentType: item.documentType,
+          documentId: item.documentId,
+          nickname: item.nickname ?? "",
+          phone: item.phone ?? item.phoneNumber ?? "",
+          businessRegistrationNumber: item.businessRegistrationNumber,
+          representativeName: item.representativeName,
+          businessName: item.businessName,
+          openingDate: item.openingDate,
+          imageUrls: item.imageUrls ?? [],
+          status: item.status,
+          statusLabel: APPROVAL_STATUS_LABELS[item.status],
+          rejectionReason: item.rejectionReason ?? null,
+          requestedAt: item.requestedAt,
+          processedAt: item.processedAt ?? "",
+        };
+      }),
     [appliedFilters.page, appliedFilters.size, data?.content],
   );
 
@@ -93,6 +104,7 @@ function ApprovalDashboardPage() {
                 검색 초기화
               </Button>
               <Button
+                variant="primary"
                 disabled={isFetching}
                 onClick={() => {
                   setFilters((prev) => ({ ...prev, page: 0 }));
@@ -105,9 +117,11 @@ function ApprovalDashboardPage() {
           }
         />
 
-        <SerachField value={filters} onChange={handleFiltersChange} />
+        <section className="border-border-control bg-bg-control shadow-card rounded-xl border p-5 sm:p-6">
+          <SerachField value={filters} onChange={handleFiltersChange} />
 
-        <DateField value={filters} onChange={handleFiltersChange} />
+          <DateField value={filters} onChange={handleFiltersChange} />
+        </section>
 
         <ApprovalTable
           items={items}

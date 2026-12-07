@@ -77,7 +77,7 @@ function DateRangeField({
     <div className="flex w-full flex-col items-start gap-2 lg:w-auto lg:flex-row lg:items-center lg:gap-3">
       <label
         htmlFor={startId}
-        className="font-pretendard tracking-brand text-fg-secondary text-[16px] font-medium"
+        className="font-pretendard tracking-brand text-fg-secondary text-ui-sm font-semibold"
       >
         {label}
       </label>

@@ -5,6 +5,8 @@ export { default as InputWrapper } from "./InputWrapper";
 export { default as PageTitleBar } from "./PageTitleBar";
 export { default as TableCountControl } from "./TableCountControl";
 export { default as Pagination } from "./Pagination";
+export { default as StatusBadge } from "./StatusBadge";
+export type { StatusTone } from "./StatusBadge";
 export * from "./approve";
 export * from "./event";
 export * from "./form";

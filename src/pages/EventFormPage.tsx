@@ -21,10 +21,8 @@ import {
 } from "../features/eventForm/formModel";
 
 type EventSection = "info" | "recruit" | "target" | "detail" | "url";
-const PAGE_SECONDARY_BUTTON_CLASS =
-  "h-14 min-w-32 rounded-none border-[#cccccc] bg-[#efefef] text-[15px] font-semibold text-[#666666] hover:bg-[#e4e4e4]";
-const PAGE_PRIMARY_BUTTON_CLASS =
-  "h-14 min-w-32 rounded-none border-[#6f8198] bg-[#5f738a] text-[15px] font-semibold text-white hover:bg-[#6b819b]";
+const PAGE_SECONDARY_BUTTON_CLASS = "min-w-36";
+const PAGE_PRIMARY_BUTTON_CLASS = "min-w-36";
 
 function EventFormPage() {
   const navigate = useNavigate();
@@ -141,7 +139,7 @@ function EventFormPage() {
           <Button
             onClick={handleInfoUpdate}
             disabled={isInfoUpdating}
-            className="min-w-24 border-[#cccccc] bg-[#efefef] text-[15px] font-semibold text-[#666666] hover:bg-[#e4e4e4]"
+            size="sm" className="min-w-16"
           >
             {isInfoUpdating ? "수정 중.." : "수정"}
           </Button>
@@ -155,7 +153,7 @@ function EventFormPage() {
           <Button
             onClick={handleRecruitUpdate}
             disabled={isRecruitUpdating}
-            className="min-w-24 border-[#cccccc] bg-[#efefef] text-[15px] font-semibold text-[#666666] hover:bg-[#e4e4e4]"
+            size="sm" className="min-w-16"
           >
             {isRecruitUpdating ? "수정 중.." : "수정"}
           </Button>
@@ -169,7 +167,7 @@ function EventFormPage() {
           <Button
             onClick={handleTargetUpdate}
             disabled={isTargetUpdating}
-            className="min-w-24 border-[#cccccc] bg-[#efefef] text-[15px] font-semibold text-[#666666] hover:bg-[#e4e4e4]"
+            size="sm" className="min-w-16"
           >
             {isTargetUpdating ? "수정 중.." : "수정"}
           </Button>
@@ -183,7 +181,7 @@ function EventFormPage() {
           <Button
             onClick={handleRecruitmentUrlUpdate}
             disabled={isRecruitmentUrlUpdating}
-            className="min-w-24 border-[#cccccc] bg-[#efefef] text-[15px] font-semibold text-[#666666] hover:bg-[#e4e4e4]"
+            size="sm" className="min-w-16"
           >
             {isRecruitmentUrlUpdating ? "수정 중.." : "수정"}
           </Button>
@@ -196,7 +194,7 @@ function EventFormPage() {
         <Button
           onClick={handleDetailUpdate}
           disabled={isDetailUpdating}
-          className="min-w-24 border-[#cccccc] bg-[#efefef] text-[15px] font-semibold text-[#666666] hover:bg-[#e4e4e4]"
+          size="sm" className="min-w-16"
         >
           {isDetailUpdating ? "수정 중.." : "수정"}
         </Button>
@@ -209,27 +207,27 @@ function EventFormPage() {
       <Header />
 
       <div className="mx-auto flex w-full max-w-270 flex-col gap-8 px-2 pt-12 pb-20">
-        <div className="flex flex-col gap-3 text-[22px] font-semibold">
+        <div className="flex flex-col gap-3 text-ui-heading font-semibold">
           <span className="text-fg-primary">
             {isDetailMode ? "행사 상세 조회" : "행사 등록"}
           </span>
-          <div className="tracking-brand mb-1 text-[14px] text-[#f3f3f3]">
+          <div className="tracking-brand mb-1 text-ui-sm font-medium text-fg-subtle">
             {isDetailMode
               ? "행사 정보를 확인합니다."
               : "행사 정보를 등록합니다."}
-            <span className="text-[#ff7e7e]"> (*필수 입력)</span>
+            <span className="text-danger"> (*필수 입력)</span>
           </div>
         </div>
 
         {isDetailMode && isDetailLoading ? (
-          <div className="text-fg-muted rounded-lg border border-[#3f434a] bg-[#262a30] px-4 py-6 text-sm">
+          <div className="text-fg-muted rounded-lg border border-border-control bg-bg-control px-4 py-6 text-sm">
             행사 상세 정보를 불러오는 중입니다.
           </div>
         ) : null}
 
         <div className="flex flex-col gap-10">
           <section className="flex flex-col gap-3">
-            <h2 className="text-fg-secondary text-[16px] font-semibold">
+            <h2 className="text-fg-secondary text-ui-base font-semibold">
               기본정보
             </h2>
             <EventBaseInfo
@@ -242,7 +240,7 @@ function EventFormPage() {
           </section>
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-fg-secondary text-[16px] font-semibold">
+            <h2 className="text-fg-secondary text-ui-base font-semibold">
               모집정보
             </h2>
             <EventRecruitInfo
@@ -254,7 +252,7 @@ function EventFormPage() {
           </section>
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-fg-secondary text-[16px] font-semibold">
+            <h2 className="text-fg-secondary text-ui-base font-semibold">
               운영대상
             </h2>
             <EventTargetInfo
@@ -268,7 +266,7 @@ function EventFormPage() {
           </section>
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-fg-secondary text-[16px] font-semibold">
+            <h2 className="text-fg-secondary text-ui-base font-semibold">
               상세정보
             </h2>
             <EventDetailInfo
@@ -280,7 +278,7 @@ function EventFormPage() {
           </section>
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-fg-secondary text-[16px] font-semibold">
+            <h2 className="text-fg-secondary text-ui-base font-semibold">
               모집 URL
             </h2>
             <EventRecruitmentUrlInfo
@@ -297,12 +295,15 @@ function EventFormPage() {
               <Button
                 onClick={() => setIsDeleteModalOpen(true)}
                 disabled={isDeletePending}
+                variant="danger"
+                size="lg"
                 className={PAGE_SECONDARY_BUTTON_CLASS}
               >
                 {isDeletePending ? "삭제 중.." : "삭제"}
               </Button>
               <Button
                 onClick={() => navigate("/events")}
+                size="lg"
                 className={PAGE_SECONDARY_BUTTON_CLASS}
               >
                 목록
@@ -323,6 +324,8 @@ function EventFormPage() {
                     void handleSubmit();
                   }}
                   disabled={isCreateSubmitDisabled}
+                  variant="primary"
+                  size="lg"
                   className={PAGE_PRIMARY_BUTTON_CLASS}
                 >
                   {isPending ? "등록 중.." : "등록"}
@@ -330,6 +333,7 @@ function EventFormPage() {
               </div>
               <Button
                 onClick={() => setIsCancelModalOpen(true)}
+                size="lg"
                 className={PAGE_SECONDARY_BUTTON_CLASS}
               >
                 취소
@@ -342,27 +346,28 @@ function EventFormPage() {
       {isDetailMode && isDeleteModalOpen ? (
         <Modal
           onClick={() => setIsDeleteModalOpen(false)}
-          className="max-w-150 border-[#4a505a] bg-[#2b3038] px-8 py-8"
+          className="max-w-110 px-8 py-8"
         >
           <div className="w-full max-w-120">
-            <Modal.Header className="justify-center pt-2 pb-2 text-[22px] font-bold text-[#f3f6fb]">
+            <Modal.Header className="justify-center pt-2 pb-2 text-ui-heading font-bold text-fg-primary">
               행사 삭제
             </Modal.Header>
-            <Modal.Description className="mt-2 text-center text-[14px] font-medium text-[#d5dce6]">
+            <Modal.Description className="mt-2 text-center text-ui-sm font-medium text-fg-subtle">
               행사를 삭제하시겠습니까?
             </Modal.Description>
             <Modal.ButtonLayout className="mt-8 gap-4">
               <Button
                 onClick={handleDeleteConfirm}
                 disabled={isDeletePending}
-                className="border-focus-ring h-11 min-w-28 bg-[#5f738a] text-[15px] font-semibold text-white hover:bg-[#6f859f]"
+                variant="primary"
+                className="min-w-28"
               >
                 {isDeletePending ? "삭제 중.." : "확인"}
               </Button>
               <Button
                 onClick={() => setIsDeleteModalOpen(false)}
                 disabled={isDeletePending}
-                className="h-11 min-w-28 border-[#5d636d] bg-[#343a43] text-[15px] font-semibold text-[#e3e8ee] hover:bg-[#414852]"
+                className="min-w-28"
               >
                 취소
               </Button>
@@ -374,13 +379,13 @@ function EventFormPage() {
       {!isDetailMode && isCancelModalOpen ? (
         <Modal
           onClick={() => setIsCancelModalOpen(false)}
-          className="max-w-150 border-[#4a505a] bg-[#2b3038] px-8 py-8"
+          className="max-w-110 px-8 py-8"
         >
           <div className="w-full max-w-120">
-            <Modal.Header className="justify-center pt-2 pb-2 text-[22px] font-bold text-[#f3f6fb]">
+            <Modal.Header className="justify-center pt-2 pb-2 text-ui-heading font-bold text-fg-primary">
               등록 취소
             </Modal.Header>
-            <Modal.Description className="mt-2 text-center text-[14px] leading-6 font-medium text-[#d5dce6]">
+            <Modal.Description className="mt-2 text-center text-ui-sm leading-6 font-medium text-fg-subtle">
               입력 중인 내용이 저장되지 않습니다.
               {"\n"}
               목록으로 이동하시겠습니까?
@@ -391,13 +396,14 @@ function EventFormPage() {
                   setIsCancelModalOpen(false);
                   navigate("/events");
                 }}
-                className="border-focus-ring h-11 min-w-28 bg-[#5f738a] text-[15px] font-semibold text-white hover:bg-[#6f859f]"
+                variant="primary"
+                className="min-w-28"
               >
                 확인
               </Button>
               <Button
                 onClick={() => setIsCancelModalOpen(false)}
-                className="h-11 min-w-28 border-[#5d636d] bg-[#343a43] text-[15px] font-semibold text-[#e3e8ee] hover:bg-[#414852]"
+                className="min-w-28"
               >
                 취소
               </Button>

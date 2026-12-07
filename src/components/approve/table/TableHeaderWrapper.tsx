@@ -10,7 +10,7 @@ function TableHeaderWrapper({
   gridClassName,
 }: TableHeaderWrapperProps) {
   return (
-    <div className="border-border-control bg-bg-control text-fg-primary border-y p-3.25 text-[13px]">
+    <div className="border-border-control bg-bg-subtle text-fg-subtle border-b p-3.25 font-semibold">
       <div className={gridClassName}>{children}</div>
     </div>
   );

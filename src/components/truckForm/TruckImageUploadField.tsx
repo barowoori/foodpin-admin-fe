@@ -129,7 +129,7 @@ function TruckImageUploadField({
           {previewUrls.map((photoUrl, index) => (
             <div
               key={`${photoUrl}-${index}`}
-              className="border-border-control relative h-28 w-42 overflow-hidden rounded-md border bg-[#1f2329]"
+              className="border-border-control relative h-28 w-42 overflow-hidden rounded-md border bg-bg-subtle"
             >
               <img
                 src={photoUrl}
@@ -139,7 +139,7 @@ function TruckImageUploadField({
               <button
                 type="button"
                 onClick={() => handleRemove(index)}
-                className="absolute top-1 right-1 grid h-6 w-6 cursor-pointer place-items-center rounded-full bg-black/65 text-[16px] leading-none font-medium text-white hover:bg-black/80"
+                className="absolute top-1 right-1 grid h-6 w-6 cursor-pointer place-items-center rounded-full bg-black/65 text-ui-base leading-none font-medium text-white hover:bg-black/80"
                 aria-label={`이미지 ${index + 1} 삭제`}
               >
                 ×
@@ -154,7 +154,7 @@ function TruckImageUploadField({
         <Button
           onClick={() => inputRef.current?.click()}
           disabled={isUploading || isLimitReached}
-          className="h-11 rounded-sm border-[#cfcfcf] bg-[#efefef] text-[#666666] hover:bg-[#e2e2e2]"
+          className="h-11"
         >
           {isUploading ? "업로드 중..." : "파일 찾기"}
         </Button>

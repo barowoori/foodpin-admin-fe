@@ -49,7 +49,7 @@ function EventDetailInfo({
     <FormBox>
       <FormBox.Row label="전기 지원여부" required>
         <div className="flex items-center gap-5">
-          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
             <input
               type="radio"
               name="electricitySupportAvailability"
@@ -62,7 +62,7 @@ function EventDetailInfo({
             지원
           </label>
 
-          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
             <input
               type="radio"
               name="electricitySupportAvailability"
@@ -75,7 +75,7 @@ function EventDetailInfo({
             미지원
           </label>
 
-          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
             <input
               type="radio"
               name="electricitySupportAvailability"
@@ -92,7 +92,7 @@ function EventDetailInfo({
 
       <FormBox.Row label="발전기 필요여부" required>
         <div className="flex items-center gap-5">
-          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
             <input
               type="radio"
               name="generatorRequirement"
@@ -103,7 +103,7 @@ function EventDetailInfo({
             지참 필수
           </label>
 
-          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]">
+          <label className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm">
             <input
               type="radio"
               name="generatorRequirement"
@@ -139,20 +139,20 @@ function EventDetailInfo({
               className="pr-20 pb-7"
             />
             <span
-              className={`pointer-events-none absolute right-3 bottom-2 text-[12px] ${
-                showDescriptionMaxError ? "text-[#ff5c5c]" : "text-fg-muted"
+              className={`pointer-events-none absolute right-3 bottom-2 text-ui-xs ${
+                showDescriptionMaxError ? "text-danger" : "text-fg-muted"
               }`}
             >
               {descriptionValidation.length} / {DESCRIPTION_LIMIT.max}
             </span>
           </div>
           {showDescriptionMaxError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMaxLengthMessage(DESCRIPTION_LIMIT.max)}
             </p>
           ) : null}
           {!showDescriptionMaxError && showDescriptionMinError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMinLengthMessage(DESCRIPTION_LIMIT.min)}
             </p>
           ) : null}
@@ -182,20 +182,20 @@ function EventDetailInfo({
               className="pr-20 pb-7"
             />
             <span
-              className={`pointer-events-none absolute right-3 bottom-2 text-[12px] ${
-                showGuidelinesMaxError ? "text-[#ff5c5c]" : "text-fg-muted"
+              className={`pointer-events-none absolute right-3 bottom-2 text-ui-xs ${
+                showGuidelinesMaxError ? "text-danger" : "text-fg-muted"
               }`}
             >
               {guidelinesValidation.length} / {GUIDELINES_LIMIT.max}
             </span>
           </div>
           {showGuidelinesMaxError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMaxLengthMessage(GUIDELINES_LIMIT.max)}
             </p>
           ) : null}
           {!showGuidelinesMaxError && showGuidelinesMinError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMinLengthMessage(GUIDELINES_LIMIT.min)}
             </p>
           ) : null}

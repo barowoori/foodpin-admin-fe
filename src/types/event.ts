@@ -1,6 +1,7 @@
 export interface EventRow {
   id: string;
   name: string;
+  photo: string | null;
   regionDo: string;
   regionSi: string;
   eventStart: string;

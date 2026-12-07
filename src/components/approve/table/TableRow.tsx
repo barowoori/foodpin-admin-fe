@@ -8,18 +8,12 @@ import type {
 } from "../../../types";
 import { Modal } from "../../../shared";
 import { formatDateTime } from "../../../utils";
-import { Button } from "../../../components";
+import { Button, StatusBadge, type StatusTone } from "../../../components";
 
-const STATUS_LABEL: Record<ApprovalStatus, string> = {
-  PENDING: "승인대기",
-  APPROVED: "승인",
-  REJECTED: "반려",
-};
-
-const STATUS_CLASS: Record<ApprovalStatus, string> = {
-  PENDING: "text-amber-500",
-  APPROVED: "text-emerald-500",
-  REJECTED: "text-[#0692E7]",
+const STATUS_TONE: Record<ApprovalStatus, StatusTone> = {
+  PENDING: "warning",
+  APPROVED: "success",
+  REJECTED: "danger",
 };
 
 function formatBusinessRegistrationNumber(value: string) {
@@ -43,18 +37,21 @@ function formatBusinessRegistrationNumber(value: string) {
 function ActionButton({
   label,
   onClick,
+  variant,
 }: {
   label: string;
   onClick?: () => void;
+  variant: "primary" | "danger";
 }) {
   return (
-    <button
-      type="button"
+    <Button
       onClick={onClick}
-      className="border-border-control bg-bg-control hover:bg-bg-app h-9 min-w-0 flex-1 cursor-pointer rounded-md border px-1 text-[11px] leading-none font-semibold transition-colors"
+      variant={variant}
+      size="sm"
+      className="w-full min-w-0 px-1"
     >
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -108,9 +105,9 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
             className="max-h-130 w-full max-w-180"
           />
           <div className="mt-6">
-            <Modal.Cancled onClick={() => setIsImageModalOpen(false)}>
+            <Modal.Cancel onClick={() => setIsImageModalOpen(false)}>
               닫기
-            </Modal.Cancled>
+            </Modal.Cancel>
           </div>
         </Modal>
       )}
@@ -123,14 +120,14 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
           <div className="mx-auto w-full max-w-180">
             <Modal.Header
               onClick={() => setIsRejectModalOpen(false)}
-              className="border-border-control text-fg-secondary [&>button]:text-fg-muted [&>button]:hover:bg-bg-app [&>button]:hover:text-fg-primary px-0 pt-0 pb-4"
+              className="border-border-control text-ui-title text-fg-primary border-b px-0 pt-0 pb-4"
             >
               반려
             </Modal.Header>
 
-            <div className="border-border-control mt-4 border-y">
+            <div className="border-border-control mt-4 overflow-hidden rounded-lg border">
               <div className="grid grid-cols-[130px_1fr]">
-                <div className="bg-bg-app text-fg-secondary px-6 py-4 text-left text-[17px] font-medium">
+                <div className="bg-bg-subtle text-fg-secondary text-ui-base px-6 py-4 text-left font-semibold">
                   사유
                 </div>
                 <div className="bg-bg-control px-3 py-3">
@@ -146,7 +143,7 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
                     disabled={isRejectedStatus}
                     maxLength={20}
                     placeholder="반려 사유를 입력하세요"
-                    className="border-border-control bg-bg-app text-fg-primary placeholder:text-fg-muted focus:border-focus-ring focus:ring-focus-ring/30 h-56 w-full resize-none border px-4 py-3 text-[16px] leading-6 outline-none focus:ring-2"
+                    className="border-border-control bg-bg-control text-fg-primary placeholder:text-fg-muted focus:border-focus-ring focus:ring-focus-ring/30 disabled:bg-bg-subtle text-ui-base h-56 w-full resize-none rounded-lg border px-4 py-3 leading-6 outline-none focus:ring-2"
                   />
                 </div>
               </div>
@@ -164,6 +161,8 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
               ) : (
                 <>
                   <Button
+                    variant="primary"
+                    className="min-w-32"
                     disabled={isRejectSubmitDisabled}
                     onClick={() => {
                       void handleReject({
@@ -175,12 +174,12 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
                   >
                     등록
                   </Button>
-                  <Modal.Cancled
+                  <Modal.Cancel
                     onClick={() => setIsRejectModalOpen(false)}
-                    className="border-border-control bg-bg-app text-fg-secondary hover:bg-bg-control mt-0 h-11 min-w-44 px-8 text-[18px] font-semibold"
+                    className="min-w-32"
                   >
                     취소
-                  </Modal.Cancled>
+                  </Modal.Cancel>
                 </>
               )}
             </Modal.ButtonLayout>
@@ -199,38 +198,52 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
       <span>{formatDateTime(item.openingDate)}</span>
       <span className="flex items-center justify-center">
         {item.imageUrls.length > 0 ? (
-          <img
-            src={item.imageUrls[0]}
-            className="max-h-28 cursor-pointer"
+          <button
+            type="button"
             onClick={() => setIsImageModalOpen(true)}
-          />
+            className="border-border-control hover:border-brand cursor-zoom-in overflow-hidden rounded-md border transition-colors"
+            aria-label="사업자 등록증 이미지 크게 보기"
+          >
+            <img
+              src={item.imageUrls[0]}
+              alt="사업자 등록증 미리보기"
+              className="h-16 w-12 object-cover object-top"
+            />
+          </button>
         ) : (
           "-"
         )}
       </span>
-      <span
-        className={`${STATUS_CLASS[item.status]} ${item.status === "REJECTED" ? "cursor-pointer" : ""}`}
-        onClick={() => {
-          if (item.status === "APPROVED") return;
-          if (item.status === "PENDING") {
-            setRejectionReason("");
-          }
-          setIsRejectModalOpen(true);
-        }}
-      >
-        {STATUS_LABEL[item.status]}
+      <span className="flex justify-center">
+        {item.status === "APPROVED" ? (
+          <StatusBadge tone={STATUS_TONE[item.status]}>
+            {item.statusLabel}
+          </StatusBadge>
+        ) : (
+          <button
+            type="button"
+            className="cursor-pointer rounded-full transition-opacity hover:opacity-80"
+            onClick={() => {
+              if (item.status === "PENDING") {
+                setRejectionReason("");
+              }
+              setIsRejectModalOpen(true);
+            }}
+          >
+            <StatusBadge tone={STATUS_TONE[item.status]}>
+              {item.statusLabel}
+            </StatusBadge>
+          </button>
+        )}
       </span>
-      <span className="whitespace-pre-line">
-        {formatDateTime(item.requestedAt)}
-      </span>
-      <span className="whitespace-pre-line">
-        {formatDateTime(item.processedAt)}
-      </span>
+      <span className="tabular-nums">{formatDateTime(item.requestedAt)}</span>
+      <span className="tabular-nums">{formatDateTime(item.processedAt)}</span>
 
       {item.status === "PENDING" ? (
-        <span className="flex w-full min-w-0 flex-row gap-1">
+        <span className="flex w-full min-w-0 flex-col gap-1">
           <ActionButton
             label="승인"
+            variant="primary"
             onClick={() => {
               void handleApprove({
                 truckId: item.truckId,
@@ -240,6 +253,7 @@ function TableRow({ item }: { item: ApprovalTableRow }) {
           />
           <ActionButton
             label="반려"
+            variant="danger"
             onClick={() => {
               setRejectionReason("");
               setIsRejectModalOpen(true);

@@ -17,7 +17,7 @@ type TruckMenuSectionProps = {
 };
 
 const TOGGLE_BUTTON_BASE_CLASS =
-  "border-border-control bg-bg-app text-fg-subtle hover:bg-bg-control hover:text-fg-secondary peer-checked:border-[#73879d] peer-checked:bg-[#50647a] peer-checked:text-[#f3f6fa] inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-[15px] font-semibold transition-colors";
+  "border-border-strong bg-bg-control text-fg-subtle hover:bg-bg-subtle hover:text-fg-secondary peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand-strong peer-checked:font-semibold inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-ui-sm font-semibold transition-colors";
 
 function TruckMenuSection({
   value,
@@ -88,7 +88,7 @@ function TruckMenuSection({
                 </h3>
                 <Button
                   onClick={() => onRemoveMenuItem(menu.localId)}
-                  className="min-w-20 rounded-sm border-[#cfcfcf] bg-[#efefef] text-[#666666] hover:bg-[#e2e2e2]"
+                  className="min-w-20"
                 >
                   삭제
                 </Button>
@@ -142,7 +142,7 @@ function TruckMenuSection({
           <div>
             <Button
               onClick={onAddMenuItem}
-              className="rounded-sm border-[#cfcfcf] bg-[#efefef] text-[#666666] hover:bg-[#e2e2e2]"
+              
             >
               메뉴 추가
             </Button>

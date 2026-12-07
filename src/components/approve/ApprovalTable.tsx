@@ -4,7 +4,7 @@ import { TableHeaderWrapper } from "./table";
 import { TableRow } from "./table";
 
 const TABLE_GRID_CLASS =
-  "grid w-full grid-cols-[32px_62px_86px_104px_74px_minmax(74px,1fr)_68px_84px_70px_74px_74px_80px] items-center gap-x-[13px] text-center text-[13px] leading-tight [&>span]:min-w-0 [&>span]:overflow-visible [&>span]:whitespace-normal [&>span]:break-all";
+  "grid w-full grid-cols-[32px_72px_92px_100px_64px_minmax(80px,1fr)_76px_64px_84px_76px_76px_64px] items-center gap-x-2.5 text-center text-ui-xs leading-tight [&>span]:min-w-0 [&>span]:overflow-visible [&>span]:whitespace-pre-line [&>span]:break-all";
 
 type ApprovalTableProps = {
   items: ApprovalTableRow[];
@@ -28,7 +28,7 @@ function ApprovalTable({
   isFetching = false,
 }: ApprovalTableProps) {
   return (
-    <section className="mt-12">
+    <section className="mt-8">
       <TableCountControl
         totalCount={totalCount}
         pageSize={pageSize}
@@ -36,7 +36,9 @@ function ApprovalTable({
         className="mb-3"
       />
 
-      <div className="overflow-x-auto">
+      <div className="border-border-control bg-bg-control shadow-card overflow-x-auto rounded-xl border">
+        {/* 화면이 좁으면 잘리지 않고 가로 스크롤되도록 최소 너비 지정 */}
+        <div className="min-w-[1024px]">
         <TableHeaderWrapper gridClassName={TABLE_GRID_CLASS}>
           <span>번호</span>
           <span>닉네임</span>
@@ -64,7 +66,7 @@ function ApprovalTable({
           items.map((row) => (
             <div
               key={`${row.truckId}-${row.no}`}
-              className="border-border-control text-fg-primary border-b p-3.25"
+              className="border-border-control text-fg-primary hover:bg-bg-app border-b p-3.25 transition-colors last:border-b-0"
             >
               <div className={TABLE_GRID_CLASS}>
                 <TableRow item={row} />
@@ -72,6 +74,7 @@ function ApprovalTable({
             </div>
           ))
         )}
+        </div>
       </div>
 
       <Pagination

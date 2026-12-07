@@ -77,6 +77,7 @@ export interface TruckTableRow {
   no: number;
   id: string;
   name: string;
+  photo: string | null;
   regionList: string;
   avgMenuPrice: number | null;
   menuNames: string[];

@@ -33,11 +33,11 @@ function FormSelect({
 }: FormSelectProps) {
   const variantClassName =
     variant === "light"
-      ? "h-11 cursor-pointer appearance-none rounded-sm border border-[#cfcfcf] bg-[#f3f3f3] px-3 pr-8 text-[16px] tracking-[-0.01em] text-[#666666] outline-none transition focus:border-[#b8b8b8]"
-      : "border-border-control bg-bg-control text-ui-sm text-fg-primary focus:border-focus-ring focus:ring-focus-ring/30 h-11 cursor-pointer appearance-none rounded-lg border px-3 pr-7 transition outline-none focus:ring-2";
+      ? "h-11 cursor-pointer appearance-none rounded-sm border border-border-strong bg-bg-control px-3 pr-8 text-ui-sm tracking-[-0.01em] text-fg-primary outline-none transition focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/30"
+      : "border-border-strong bg-bg-control hover:border-fg-muted/60 text-ui-sm text-fg-primary focus:border-focus-ring focus:ring-focus-ring/30 h-11 cursor-pointer appearance-none rounded-lg border px-3 pr-7 transition outline-none focus:ring-2";
 
   const iconClassName =
-    variant === "light" ? "text-[#999999]" : "text-icon-primary";
+    variant === "light" ? "text-fg-muted" : "text-icon-primary";
 
   return (
     <div className="relative w-fit">

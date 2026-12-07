@@ -63,7 +63,7 @@ function toggleListItem<T extends string>(list: T[], target: T): T[] {
 }
 
 const TOGGLE_BUTTON_BASE_CLASS =
-  "border-border-control bg-bg-app text-fg-subtle hover:bg-bg-control hover:text-fg-secondary peer-checked:border-[#73879d] peer-checked:bg-[#50647a] peer-checked:text-[#f3f6fa] peer-focus-visible:border-focus-ring peer-focus-visible:ring-focus-ring/40 inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-[15px] font-semibold transition-colors peer-focus-visible:ring-2";
+  "border-border-strong bg-bg-control text-fg-subtle hover:bg-bg-subtle hover:text-fg-secondary peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand-strong peer-checked:font-semibold peer-focus-visible:border-focus-ring peer-focus-visible:ring-focus-ring/40 inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-ui-sm font-semibold transition-colors peer-focus-visible:ring-2";
 
 function EventTargetInfo({
   value,
@@ -140,7 +140,7 @@ function EventTargetInfo({
           {SALE_TYPE_OPTIONS.map((option) => (
             <label
               key={option.value}
-              className="text-fg-subtle inline-flex items-center gap-1.5 text-[15px]"
+              className="text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm"
             >
               <input
                 type="radio"
@@ -171,7 +171,7 @@ function EventTargetInfo({
           {PRICE_RANGE_OPTIONS.map((option) => (
             <label
               key={option.value}
-              className={`text-fg-subtle inline-flex items-center gap-1.5 text-[15px] ${
+              className={`text-fg-subtle inline-flex items-center gap-1.5 text-ui-sm ${
                 !isNormalSaleType ? "opacity-60" : ""
               }`}
             >
@@ -214,20 +214,20 @@ function EventTargetInfo({
               className="min-h-24 resize-y pr-20 pb-7 disabled:cursor-not-allowed disabled:border-border-control/60 disabled:bg-bg-app disabled:text-fg-muted disabled:placeholder:text-fg-muted/80 disabled:opacity-80"
             />
             <span
-              className={`pointer-events-none absolute right-3 bottom-2 text-[12px] ${
-                showCateringMaxError ? "text-[#ff5c5c]" : "text-fg-muted"
+              className={`pointer-events-none absolute right-3 bottom-2 text-ui-xs ${
+                showCateringMaxError ? "text-danger" : "text-fg-muted"
               } ${!isCateringSaleType ? "opacity-60" : ""}`}
             >
               {cateringValidation.length} / {CATERING_DETAIL_LIMIT.max}
             </span>
           </div>
           {showCateringMaxError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMaxLengthMessage(CATERING_DETAIL_LIMIT.max)}
             </p>
           ) : null}
           {!showCateringMaxError && showCateringMinError ? (
-            <p className="mt-1 text-[12px] text-[#ff5c5c]">
+            <p className="mt-1 text-ui-xs text-danger">
               {getMinLengthMessage(CATERING_DETAIL_LIMIT.min)}
             </p>
           ) : null}

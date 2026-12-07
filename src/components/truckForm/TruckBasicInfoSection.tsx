@@ -13,7 +13,7 @@ type TruckBasicInfoSectionProps = {
 };
 
 const TOGGLE_BUTTON_BASE_CLASS =
-  "border-border-control bg-bg-app text-fg-subtle hover:bg-bg-control hover:text-fg-secondary peer-checked:border-[#73879d] peer-checked:bg-[#50647a] peer-checked:text-[#f3f6fa] inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-[15px] font-semibold transition-colors";
+  "border-border-strong bg-bg-control text-fg-subtle hover:bg-bg-subtle hover:text-fg-secondary peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand-strong peer-checked:font-semibold inline-flex h-11 cursor-pointer items-center justify-center rounded-md border text-ui-sm font-semibold transition-colors";
 
 const MAX_TRUCK_COLORS = 3;
 
@@ -85,11 +85,11 @@ function TruckBasicInfoSection({
                   key={option.value}
                   type="button"
                   onClick={() => handleToggleColor(option.value)}
-                  className="relative h-14 w-14 cursor-pointer rounded-full border-2 border-[#d7d9dd] transition-transform hover:scale-105"
+                  className="relative h-14 w-14 cursor-pointer rounded-full border-2 border-border-strong transition-transform hover:scale-105"
                   style={{ backgroundColor: colorHex }}
                   title={colorHex}
                 >
-                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-[#d7d9dd] bg-white text-[11px] leading-none font-semibold text-[#8f8f8f] shadow-sm">
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-border-strong bg-white text-ui-xs leading-none font-semibold text-fg-muted shadow-sm">
                     x
                   </span>
                 </button>
@@ -97,7 +97,7 @@ function TruckBasicInfoSection({
             })}
           </div>
 
-          <p className="text-fg-muted text-[15px] leading-6">
+          <p className="text-fg-muted text-ui-sm leading-6">
             푸드트럭의 대표 색상을 1~3개 선택해주세요
           </p>
 
@@ -116,8 +116,8 @@ function TruckBasicInfoSection({
                   title={colorHex}
                   className={`relative h-12 w-12 rounded-full border-2 transition-all ${
                     option.value === "WHITE"
-                      ? "border-[#d7d9dd]"
-                      : "border-white/18"
+                      ? "border-border-strong"
+                      : "border-border-control"
                   } ${
                     isSelected
                       ? "ring-focus-ring ring-offset-bg-control scale-110 ring-2 ring-offset-2"
@@ -131,7 +131,7 @@ function TruckBasicInfoSection({
                 >
                   {isSelected ? (
                     <>
-                      <span className="absolute inset-0 rounded-full bg-white/10" />
+                      <span className="absolute inset-0 rounded-full bg-black/10" />
                     </>
                   ) : null}
                 </button>

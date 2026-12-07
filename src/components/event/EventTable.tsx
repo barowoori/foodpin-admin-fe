@@ -100,11 +100,11 @@ function EventCalendarModal({
   return (
     <Modal onClick={onClose} className="max-w-135 px-5 py-4">
       <div className="flex w-full max-w-112 flex-col gap-3">
-        <Modal.Header className="justify-center pt-0 pb-0 text-[19px] font-bold text-[#f3f6fb]">
+        <Modal.Header className="justify-center pt-0 pb-0 text-ui-title font-bold text-fg-primary">
           {row.name} 달력보기
         </Modal.Header>
 
-        <div className="rounded-xl border border-white/10 bg-black/15 px-3.5 py-2.5 text-sm">
+        <div className="rounded-xl border border-border-control bg-bg-subtle px-3.5 py-2.5 text-sm">
           <p className="text-fg-primary font-semibold">
             {row.eventDateCountText} | {row.eventPeriodRangeText}
           </p>
@@ -116,12 +116,12 @@ function EventCalendarModal({
               {row.dates.map((entry) => (
                 <div
                   key={`summary-${entry.id ?? entry.date}-${entry.date}`}
-                  className="flex items-center justify-between rounded-lg border border-white/8 bg-black/10 px-2.5 py-1.5"
+                  className="flex items-center justify-between rounded-lg border border-border-control bg-bg-control px-2.5 py-1.5"
                 >
-                  <span className="text-fg-primary text-[12px] font-medium">
+                  <span className="text-fg-primary text-ui-xs font-medium">
                     {formatDate(entry.date)}
                   </span>
-                  <span className="text-fg-muted text-[12px]">
+                  <span className="text-fg-muted text-ui-xs">
                     {row.operatingTime
                       ? row.operatingTime
                       : `${formatTime(entry.startTime)} ~ ${formatTime(entry.endTime)}`}
@@ -133,11 +133,11 @@ function EventCalendarModal({
         </div>
 
         {row.isCalendarLoading ? (
-          <div className="text-fg-muted rounded-xl border border-white/10 bg-black/10 px-4 py-6 text-center text-sm">
+          <div className="text-fg-muted rounded-xl border border-border-control bg-bg-control px-4 py-6 text-center text-sm">
             날짜 정보를 불러오는 중입니다.
           </div>
         ) : row.dates.length === 0 ? (
-          <div className="text-fg-muted rounded-xl border border-white/10 bg-black/10 px-4 py-6 text-center text-sm">
+          <div className="text-fg-muted rounded-xl border border-border-control bg-bg-control px-4 py-6 text-center text-sm">
             표시할 날짜 정보가 없습니다.
           </div>
         ) : (
@@ -148,12 +148,12 @@ function EventCalendarModal({
               return (
                 <div
                   key={month.key}
-                  className="rounded-xl border border-white/10 bg-black/10 p-2.5"
+                  className="rounded-xl border border-border-control bg-bg-control p-2.5"
                 >
-                  <div className="mb-2 text-center text-[14px] font-semibold text-[#f3f6fb]">
+                  <div className="mb-2 text-center text-ui-sm font-semibold text-fg-primary">
                     {month.year}.{String(month.month).padStart(2, "0")}
                   </div>
-                  <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] text-[#9a9a9a]">
+                  <div className="mb-2 grid grid-cols-7 gap-1 text-center text-ui-xs text-fg-muted">
                     {["일", "월", "화", "수", "목", "금", "토"].map((day) => (
                       <span key={day}>{day}</span>
                     ))}
@@ -169,10 +169,10 @@ function EventCalendarModal({
                       return (
                         <div
                           key={date}
-                          className={`grid h-6 place-items-center rounded-md text-[11px] ${
+                          className={`grid h-6 place-items-center rounded-md text-ui-xs ${
                             isSelected
-                              ? "bg-focus-ring text-fg-primary"
-                              : "text-fg-subtle bg-black/10"
+                              ? "bg-brand font-semibold text-fg-on-brand"
+                              : "text-fg-subtle bg-bg-subtle"
                           }`}
                         >
                           {Number(date.slice(-2))}
@@ -256,7 +256,7 @@ function EventTable({
 
   return (
     <>
-      <section className="mt-14">
+      <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
           <TableCountControl
             totalCount={totalCount}
@@ -264,13 +264,15 @@ function EventTable({
             onPageSizeChange={onPageSizeChange}
           />
 
-          <Button onClick={() => navigate("/events/form")}>등록</Button>
+          <Button variant="primary" onClick={() => navigate("/events/form")}>
+            + 행사 등록
+          </Button>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="border-border-control bg-bg-control shadow-card overflow-x-auto rounded-xl border">
           <table className="w-full min-w-220 border-collapse">
-            <thead className="border-border-control bg-bg-control border-y">
-              <tr className="text-fg-primary text-center text-[13px]">
+            <thead className="border-border-control bg-bg-subtle border-b">
+              <tr className="text-fg-subtle text-center text-ui-xs">
                 <th className="px-2 py-3 font-semibold">번호</th>
                 <th className="px-2 py-3 font-semibold">행사명</th>
                 <th className="px-2 py-3 font-semibold">행사지역</th>
@@ -305,14 +307,23 @@ function EventTable({
                   return (
                     <tr
                       key={row.id}
-                      className="border-border-control text-fg-primary hover:bg-bg-control/40 border-b text-center text-[13px]"
+                      className="border-border-control text-fg-primary hover:bg-bg-app border-b text-center text-ui-sm transition-colors last:border-b-0"
                     >
                       <td className="px-2 py-4">{row.no}</td>
                       <td
-                        className="cursor-pointer px-2 py-4 underline"
+                        className="text-fg-primary hover:text-brand-strong cursor-pointer px-2 py-4 font-semibold hover:underline"
                         onClick={() => handleRowClick(row.id)}
                       >
-                        {row.name}
+                        <span className="flex items-center gap-2.5">
+                          {row.photo ? (
+                            <img
+                              src={row.photo}
+                              alt=""
+                              className="border-border-control h-10 w-13 shrink-0 rounded-md border object-cover"
+                            />
+                          ) : null}
+                          <span className="text-left">{row.name}</span>
+                        </span>
                       </td>
                       <td className="px-2 py-4">
                         {row.regionDo}
@@ -331,7 +342,7 @@ function EventTable({
                               event.stopPropagation();
                               setSelectedCalendarEventId(row.id);
                             }}
-                            className="rounded-full border border-white/15 px-3 py-1 text-[12px] text-[#d8e4f2] transition hover:bg-white/10"
+                            className="rounded-full border border-border-strong px-3 py-1 text-ui-xs text-fg-secondary transition hover:bg-bg-subtle"
                           >
                             달력보기
                           </button>
@@ -353,8 +364,8 @@ function EventTable({
                           }}
                           className={`focus-visible:ring-focus-ring/40 relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border p-0.5 transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
                             isFoExposed
-                              ? "border-[#6F8198] bg-[#5F738A]"
-                              : "border-border-control bg-bg-control"
+                              ? "border-brand bg-brand"
+                              : "border-border-strong bg-bg-hover"
                           }`}
                         >
                           <span className="sr-only">
@@ -362,7 +373,7 @@ function EventTable({
                           </span>
                           <span
                             aria-hidden="true"
-                            className={`bg-fg-primary h-5 w-5 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.3)] transition-transform duration-200 ${
+                            className={`h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgba(16,24,40,0.2)] transition-transform duration-200 ${
                               isFoExposed ? "translate-x-5" : "translate-x-0"
                             }`}
                           />
